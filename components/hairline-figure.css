@@ -1,5 +1,5 @@
 .hairline-figure {
-  --hl-plate: #fff;
+  --hl-plate: var(--quiet-surface);
   --hl-hi: currentColor;
   --hl-edge: color-mix(in srgb, currentColor 72%, var(--hl-plate));
   --hl-mid: color-mix(in srgb, currentColor 56%, var(--hl-plate));
@@ -9,7 +9,7 @@
   width: 6rem;
   aspect-ratio: 5 / 4;
   flex: none;
-  color: var(--highlight-color);
+  color: var(--foreground);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -82,8 +82,7 @@
 }
 
 :is(.impact-partners, .impact-faculties, .impact-award-2026) .hairline-figure {
-  --hl-plate: var(--highlight-color);
-  color: #fff;
+  --hl-plate: var(--quiet-surface);
 }
 
 .impact-faculty-heading {
@@ -111,27 +110,14 @@
 }
 
 .impact-news-footer > .hairline-figure {
-  --hl-plate: #000;
+  --hl-plate: var(--quiet-surface);
   width: 5.5rem;
-  color: #fff;
 }
 
 .partner-benefit-card[data-object="nfc"] > .hairline-figure {
   width: min(10.625rem, 65%);
   align-self: center;
   margin-block: -0.25rem;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  :where(.impact-card:not(.impact-news):hover, .partner-benefit-card:hover) .hairline-figure {
-    --hl-plate: var(--highlight-color);
-    color: #fff;
-  }
-
-  :is(.impact-partners, .impact-faculties, .impact-award-2026):hover .hairline-figure {
-    --hl-plate: #fff;
-    color: #000;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -173,12 +159,10 @@
 @keyframes megaphone-wave { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; translate: 12px -4px; } }
 
 .impact-partners .impact-stat-card-layout > .hairline-figure { margin-right: -1rem; }
-.hairline-figure > svg .faculty-slice-active { stroke: var(--highlight-color); }
+.hairline-figure > svg .faculty-slice-active { stroke: currentColor; }
 .impact-faculty-divider { border: 0; border-top: 1px solid #fff; margin: 0.75rem 0 0; transition: border-color 260ms; }
 @media (prefers-reduced-motion: reduce) {
   .impact-impressions:hover .sound-wave { animation: none; }
 }
-
-.impact-faculties:hover .impact-faculty-divider { border-top-color: var(--highlight-color); }
 .hairline-figure[data-preview="true"] .sound-wave { animation: megaphone-wave 1.2s ease-out infinite; animation-delay: var(--wave-delay); }
 @media (prefers-reduced-motion: reduce) { .hairline-figure[data-preview="true"] .sound-wave { animation: none; } }

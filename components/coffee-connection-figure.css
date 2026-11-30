@@ -119,26 +119,6 @@
 @keyframes coffee-contact { from { opacity: 1; } to { opacity: 0; } }
 @keyframes coffee-steam { 0%, 100% { opacity: 0.65; transform: translateY(0); } 60% { opacity: 0.2; transform: translateY(-6px); } }
 
-@media (hover: hover) and (pointer: fine) {
-  .partner-benefit-card[data-coffee="true"]:is(:hover, :focus-within),
-  .partner-benefit-card[data-coffee="true"]:is(:hover, :focus-within) > span,
-  .partner-benefit-card[data-coffee="true"]:is(:hover, :focus-within) p { color: #fff; }
-
-  .partner-benefit-card[data-coffee="true"]:focus-within::before { transform: scaleY(1); }
-
-  .partner-benefit-card[data-coffee="true"]:is(:hover, :focus-within) .coffee-connection-figure {
-    --ik-top: color-mix(in srgb, var(--highlight-color) 78%, white);
-    --ik-front: color-mix(in srgb, var(--highlight-color) 90%, white);
-    --ik-side: var(--highlight-color);
-    --ik-line: #fff;
-    --ik-detail: #fff;
-    --ik-live: #fff;
-    --coffee-inset: color-mix(in srgb, var(--highlight-color) 70%, white);
-    --coffee-brew: var(--highlight-color);
-    --coffee-steam: #fff;
-  }
-}
-
 :where(.dark, [data-theme="dark"]) .coffee-connection-figure {
   --ik-top: #e5e5e5;
   --ik-front: #bfbfbf;

@@ -1,7 +1,7 @@
+import { AsteroidBelt } from "@/components/asteroid-belt";
 import { AnimatedCountdown } from "@/components/ui/animated-countdown";
 import { StoryScroll } from "@/components/story-scroll";
 import { ImpactSection } from "@/components/impact-section-v2";
-import { ButterflySwarm } from "@/components/butterfly-swarm";
 import { SubscriberForm } from "@/components/subscriber-form";
 import { subscriberSignupAvailable } from "@/lib/subscribers";
 import { connection } from "next/server";
@@ -10,42 +10,17 @@ export default async function Home() {
   await connection();
   const signupAvailable = subscriberSignupAvailable();
   return (
-    <main className="relative isolate mx-auto flex w-full max-w-7xl flex-col gap-16 px-3 pb-26">
+    <main className="landing-page relative isolate mx-auto flex w-full max-w-7xl flex-col gap-16 px-3 pb-26">
       <div className="scroll-edge-fade scroll-edge-fade-top" aria-hidden="true" />
       <div className="scroll-edge-fade scroll-edge-fade-bottom" aria-hidden="true" />
       <section data-hero-section className="relative z-10 flex min-h-[calc(100svh-2.5rem)] flex-col items-center justify-center gap-10 py-16">
         <div className="relative flex w-full flex-col items-center gap-10">
-          <ButterflySwarm />
-          <div className="relative z-10 max-w-3xl space-y-3 text-center">
-            <h3 className="site-eyebrow">UBC BIZTECH PRESENTS</h3>
-            <h1 className="site-display-title">BluePrint <span className="inline-block text-[var(--highlight-color)] italic tracking-[-0.04em] max-sm:block">Tech Week</span></h1>
+          <div className="hero-art" aria-hidden="true" />
+          <div className="relative z-10 max-w-5xl text-center">
+            <h3 className="site-eyebrow mb-3">UBC BIZTECH PRESENTS</h3>
+            <h1 className="site-display-title relative isolate"><AsteroidBelt />BluePrint <span className="hero-tech-week inline-block italic">Tech Week</span></h1>
             <h2 className="site-hero-subtitle text-balance">
-              <span className="relative inline-block">
-                Western Canada&apos;s
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 240 12"
-                  preserveAspectRatio="none"
-                  className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full overflow-visible text-[var(--highlight-color)]"
-                >
-                  <defs>
-                    <filter id="felt-marker" x="-5%" y="-40%" width="110%" height="180%">
-                      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="texture" />
-                      <feDisplacementMap in="SourceGraphic" in2="texture" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
-                    </filter>
-                  </defs>
-                  <path
-                    d="M3 9 L237 3"
-                    fill="none"
-                    filter="url(#felt-marker)"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeWidth="5"
-                    opacity="0.9"
-                  />
-                </svg>
-              </span>{" "}
-              largest tech-conference.
+              Western Canada&apos;s largest tech conference.
             </h2>
           </div>
           <div className="relative z-10 flex w-full flex-col items-center gap-10">

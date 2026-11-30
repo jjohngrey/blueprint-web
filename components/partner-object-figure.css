@@ -68,27 +68,6 @@
 @keyframes object-poster-seat { from { transform: translateY(-64px); } to { transform: translateY(0); } }
 @keyframes object-lamp-on { from { opacity: 0; } to { opacity: 1; } }
 
-@media (hover: hover) and (pointer: fine) {
-  .partner-benefit-card[data-object]:is(:hover, :focus-within),
-  .partner-benefit-card[data-object]:is(:hover, :focus-within) > span,
-  .partner-benefit-card[data-object]:is(:hover, :focus-within) p { color: #fff; }
-  .partner-benefit-card[data-object]:focus-within::before { transform: scaleY(1); }
-  .partner-benefit-card[data-object]:is(:hover, :focus-within) .partner-object-figure {
-    --ik-top: color-mix(in srgb, var(--highlight-color) 78%, white);
-    --ik-front: color-mix(in srgb, var(--highlight-color) 90%, white);
-    --ik-side: var(--highlight-color);
-    --ik-line: #fff;
-    --ik-detail: #fff;
-    --ik-live: #fff;
-    --object-screen: color-mix(in srgb, var(--highlight-color) 70%, white);
-    --object-sheet: var(--highlight-color);
-    --object-soft: color-mix(in srgb, var(--highlight-color) 70%, white);
-    --object-accent: #fff;
-    --object-white: var(--highlight-color);
-    --object-lamp: #fff;
-  }
-}
-
 :where(.dark, [data-theme="dark"]) .partner-object-figure {
   --ik-top: #e5e5e5;
   --ik-front: #bfbfbf;

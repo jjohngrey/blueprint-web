@@ -321,7 +321,7 @@ function TestimonialCarousel() {
         <blockquote className="testimonial-quote">“{quote}”</blockquote>
         <footer>
           <p className="font-semibold">{name}</p>
-          <p className="text-xs text-black/55">{role}</p>
+          <p className="text-xs text-muted">{role}</p>
         </footer>
       </article>
       <div className="testimonial-controls">

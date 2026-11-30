@@ -64,9 +64,9 @@ export default function FaqPage() {
         {groups.map((group) => (
           <div key={group.title} className="space-y-4">
             <h2 className="site-eyebrow">{group.title}</h2>
-            <dl className="border-t border-black/15">
+            <dl className="border-t border-rule">
               {group.questions.map((item) => (
-                <div key={item.question} className="grid grid-cols-2 gap-8 border-b border-black/15 py-5 max-sm:grid-cols-1 max-sm:gap-2">
+                <div key={item.question} className="grid grid-cols-2 gap-8 border-b border-rule py-5 max-sm:grid-cols-1 max-sm:gap-2">
                   <dt className="text-lg font-semibold">{item.question}</dt>
                   <dd className="max-w-xl text-base leading-relaxed tracking-[-0.03em]">{item.answer}</dd>
                 </div>
@@ -74,7 +74,7 @@ export default function FaqPage() {
             </dl>
           </div>
         ))}
-        <p className="border-t border-black/15 pt-10 text-lg">
+        <p className="border-t border-rule pt-10 text-lg">
           Other questions?{" "}
           <a className="faq-contact-link site-nav-underline" href="mailto:blueprint@ubcbiztech.com">
             blueprint@ubcbiztech.com

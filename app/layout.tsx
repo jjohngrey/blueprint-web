@@ -13,6 +13,7 @@ const schibsted = Schibsted_Grotesk({
 });
 
 const sourceSerif = Source_Serif_4({
+  style: ["normal", "italic"],
   variable: "--font-source-serif",
   subsets: ["latin"],
 });

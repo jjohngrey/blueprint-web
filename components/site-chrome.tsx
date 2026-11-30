@@ -59,24 +59,16 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null);
   const [navVisible, setNavVisible] = useState(true);
-  const headerRef = useRef<HTMLElement>(null);
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastScrollPosition = useRef(0);
   const scrollFrame = useRef(0);
 
   useEffect(() => {
     lastScrollPosition.current = window.scrollY;
-    const updateBannerOffset = () => {
-      const header = headerRef.current;
-      if (header) header.style.setProperty("--banner-offset", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
-    };
-    updateBannerOffset();
-
     const handleScroll = () => {
       if (scrollFrame.current) return;
       scrollFrame.current = requestAnimationFrame(() => {
         const nextPosition = window.scrollY;
-        updateBannerOffset();
         const delta = nextPosition - lastScrollPosition.current;
         if (nextPosition < 24 || delta < -3) setNavVisible(true);
         else if (delta > 6) setNavVisible(false);
@@ -116,16 +108,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header ref={headerRef} className="site-header-sticky w-full">
-      {pathname === "/" && <a
-        className="news-banner"
-        href="https://globalnews.ca/video/11648924/ubc-biztechs-2026-blueprint-conference"
-        rel="noreferrer"
-        target="_blank"
-      >
-        <span>UBC BizTech&apos;s BluePrint on Global News</span>
-        <span className="news-banner-link">WATCH VIDEO <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M6 4h10v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-      </a>}
+    <header className="site-header-sticky w-full">
       <nav className="site-scroll-navbar w-full" data-visible={navVisible} onFocusCapture={() => setNavVisible(true)}>
         <div className="mx-auto grid w-full max-w-7xl grid-cols-3 items-center gap-6 px-3 py-4 max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-3">
           <div className="flex flex-wrap gap-4 max-sm:order-3 max-sm:col-span-2 max-sm:justify-center">
@@ -164,7 +147,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer id="site-footer" className="site-footer relative isolate w-full overflow-hidden border-t border-black/15">
+    <footer id="site-footer" className="site-footer relative isolate w-full overflow-hidden border-t border-rule">
       <div className="footer-video-wrap mx-auto w-full max-w-7xl px-3 pt-8">
         <video src="/hero.mp4" aria-label="BluePrint Tech Week video" autoPlay loop muted playsInline className="block w-full rounded-lg" />
       </div>

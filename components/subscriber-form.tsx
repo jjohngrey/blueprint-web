@@ -54,7 +54,7 @@ export function SubscriberForm({ available }: { available: boolean }) {
         </span>
         <span className="sr-only">Follow for updates</span>
       </a>
-      <p className="text-xs text-black/60">Email updates are coming soon.</p>
+      <p className="text-xs text-muted">Email updates are coming soon.</p>
     </div>
   );
 
@@ -71,7 +71,7 @@ export function SubscriberForm({ available }: { available: boolean }) {
         <BellIcon />
         <span className="sr-only">{buttonLabel}</span>
       </button>
-      <p id="subscriber-consent" className="col-span-full text-center text-xs text-black/60">By signing up, you agree to receive BluePrint Tech Week email updates.</p>
+      <p id="subscriber-consent" className="col-span-full text-center text-xs text-muted">By signing up, you agree to receive BluePrint Tech Week email updates.</p>
       <span className="subscriber-status" role="status" aria-live="polite">{message}</span>
     </form>
   );
