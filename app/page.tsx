@@ -1,4 +1,5 @@
 import { AsteroidBelt } from "@/components/asteroid-belt";
+import { LogoCloud } from "@/components/logo-cloud";
 import { AnimatedCountdown } from "@/components/ui/animated-countdown";
 import { StoryScroll } from "@/components/story-scroll";
 import { ImpactSection } from "@/components/impact-section-v2";
@@ -15,7 +16,7 @@ export default async function Home() {
       <div className="scroll-edge-fade scroll-edge-fade-bottom" aria-hidden="true" />
       <section data-hero-section className="relative z-10 flex min-h-[calc(100svh-2.5rem)] flex-col items-center justify-center gap-10 py-16">
         <div className="relative flex w-full flex-col items-center gap-10">
-          <div className="hero-art" aria-hidden="true" />
+          <LogoCloud className="hero-art" />
           <div className="relative z-10 max-w-5xl text-center">
             <h3 className="site-eyebrow mb-3">UBC BIZTECH PRESENTS</h3>
             <h1 className="site-display-title relative isolate"><AsteroidBelt />BluePrint <span className="hero-tech-week inline-block italic">Tech Week</span></h1>
