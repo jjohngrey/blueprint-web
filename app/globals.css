@@ -1425,9 +1425,33 @@ body:has(.site-scroll-navbar[data-visible="false"]) .impact-sticky-frame {
   width: min(96vw, 34rem);
   height: clamp(10rem, 24svh, 16rem);
   margin-bottom: -1.25rem;
-  background: url("/blueprint-graphics/banner-b-cutout.webp") center / auto 78% no-repeat;
   pointer-events: none;
 }
+
+/* The static mark, shown until the point cloud has drawn, then crossfaded out. */
+.hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/blueprint-graphics/banner-b-cutout.webp") center / auto 78% no-repeat;
+  transition: opacity 0.9s ease;
+}
+.hero-art[data-cloud="ready"]::before { opacity: 0; }
+
+/* Larger than the frame, so particles flung off the mark have room before the soft edge. */
+.hero-art-cloud {
+  position: absolute;
+  top: -70%;
+  left: 50%;
+  display: block;
+  width: min(calc(100vw - 1rem), 64rem);
+  height: 240%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  mask-image: radial-gradient(closest-side, #000 72%, transparent);
+}
+.hero-art[data-cloud="ready"] .hero-art-cloud { opacity: 1; }
 
 .title-spiral {
   position: absolute;
