@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { HairlineFigure } from "@/components/hairline-figure";
 import type { HairlineVariant } from "@/lib/hairline/runtime";
+import { ButtonRollLabel } from "@/components/button-roll-label";
 
 const partners = [
   ["RBC", "rbc"],
@@ -115,7 +116,7 @@ const testimonials = [
     "Going to BizTech's BluePrint helped me learn skills outside of the classroom and gave me an opportunity to talk to founders. Those conversations led me to build SetDM, which reached $38K per month and generated $1M for clients in eight months.",
     "Ayden Lum",
     "Founder of SetDM",
-    "/testimonials/ayden-lum.webp",
+    "/testimonials/ayden-lum-blueprint.webp",
   ],
   [
     "BluePrint gave me direction when I was a first-year student. It introduced me to people, companies and paths, shaping the opportunities I pursued. We want every student to leave with that same sense of direction and opportunities.",
@@ -134,95 +135,43 @@ function AnimatedStat({
   suffix?: string;
   decimals?: number;
 }) {
-  const triggerRef = useRef<HTMLSpanElement>(null);
-  const visualRef = useRef<HTMLSpanElement>(null);
+  const valueRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const trigger = triggerRef.current;
-    const visual = visualRef.current;
-    if (!trigger || !visual) return;
+    const value = valueRef.current;
+    if (!value || typeof IntersectionObserver === "undefined") return;
 
-    let frameId = 0;
-    let flipAnimation: Animation | null = null;
-    let started = false;
-    const finalValue = `${target.toFixed(decimals)}${suffix}`;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animation: Animation | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (motion.matches) return;
 
-    const start = () => {
-      if (started) return;
-      started = true;
-      if (reducedMotion) {
-        visual.textContent = finalValue;
-        return;
-      }
-
-      const duration = 1800;
-      let startTime: number | null = null;
-      let previousValue = "";
-      flipAnimation = visual.animate(
+      animation = value.animate(
         [
-          {
-            opacity: 0.18,
-            transform: "perspective(700px) translateY(-18%) rotateX(-72deg)",
-          },
-          {
-            opacity: 1,
-            transform: "perspective(700px) translateY(0) rotateX(0deg)",
-          },
+          { transform: "perspective(700px) translateY(-12%) rotateX(-45deg)" },
+          { transform: "perspective(700px) translateY(0) rotateX(0deg)" },
         ],
-        {
-          duration: 1100,
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "both",
-        }
+        { duration: 850, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
       );
+    }, { threshold: 0.35 });
+    observer.observe(value);
 
-      const update = (time: number) => {
-        startTime ??= time;
-        const progress = Math.min((time - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 4);
-        const nextValue = `${(target * eased).toFixed(decimals)}${suffix}`;
-        if (nextValue !== previousValue) {
-          visual.textContent = nextValue;
-          previousValue = nextValue;
-        }
-        if (progress < 1) frameId = requestAnimationFrame(update);
-      };
-
-      frameId = requestAnimationFrame(update);
+    const stopForReducedMotion = () => {
+      if (motion.matches) animation?.cancel();
     };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        start();
-        observer.disconnect();
-      },
-      { threshold: 0.35 }
-    );
-    observer.observe(trigger);
-
+    motion.addEventListener("change", stopForReducedMotion);
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frameId);
-      flipAnimation?.cancel();
+      motion.removeEventListener("change", stopForReducedMotion);
+      animation?.cancel();
     };
-  }, [decimals, suffix, target]);
+  }, []);
 
-  const finalValue = `${target.toFixed(decimals)}${suffix}`;
   return (
-    <span
-      ref={triggerRef}
-      className="impact-stat-value"
-      aria-label={finalValue}
-    >
-      <span
-        ref={visualRef}
-        className="impact-stat-flip"
-        aria-hidden="true"
-      >{`${(0).toFixed(decimals)}${suffix}`}</span>
+    <span className="impact-stat-value">
+      <span ref={valueRef} className="impact-stat-flip">{target.toFixed(decimals)}{suffix}</span>
     </span>
   );
 }
@@ -265,11 +214,12 @@ function PartnerCarousel() {
 }
 
 function TestimonialCarousel() {
-  const [active, setActive] = useState(0);
+  const [slide, setSlide] = useState({ index: 0, direction: 0 });
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const [quote, name, role] = testimonials[active];
-  const advance = (direction: number) => setActive((index) =>
-    (index + direction + testimonials.length) % testimonials.length);
+  const advance = (direction: number) => setSlide(({ index }) => ({
+    index: (index + direction + testimonials.length) % testimonials.length,
+    direction,
+  }));
 
   return (
     <div
@@ -285,8 +235,9 @@ function TestimonialCarousel() {
       }}
     >
       <p className="site-eyebrow">Testimonials</p>
-      <article
-        className="testimonial-card"
+      <div
+        className="testimonial-slides"
+        data-direction={slide.direction}
         aria-live="polite"
         aria-atomic="true"
         onTouchStart={(event) => {
@@ -304,37 +255,40 @@ function TestimonialCarousel() {
           if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) advance(dx < 0 ? 1 : -1);
         }}
       >
-        <div className="testimonial-avatar">
-          {testimonials.map(([, person, , portrait], index) => (
-            <Image
-              key={portrait}
-              alt={index === active ? `${person} portrait` : ""}
-              fill
-              hidden={index !== active}
-              loading="eager"
-              sizes="(max-width: 768px) 112px, 160px"
-              src={portrait}
-              style={person === "Ayden Lum" ? { transform: "scale(1.24) translate(-7%, -3%)" } : undefined}
-            />
-          ))}
-        </div>
-        <blockquote className="testimonial-quote">“{quote}”</blockquote>
-        <footer>
-          <p className="font-semibold">{name}</p>
-          <p className="text-xs text-muted">{role}</p>
-        </footer>
-      </article>
+        {testimonials.map(([quote, name, role, portrait], index) => (
+          <article
+            key={name}
+            className="testimonial-card"
+            data-active={index === slide.index}
+            aria-hidden={index !== slide.index}
+          >
+            <div className="testimonial-avatar">
+              <Image
+                alt=""
+                fill
+                sizes="(max-width: 768px) 112px, 160px"
+                src={portrait}
+              />
+            </div>
+            <blockquote className="testimonial-quote">“{quote}”</blockquote>
+            <footer>
+              <p className="font-semibold">{name}</p>
+              <p className="text-xs text-muted">{role}</p>
+            </footer>
+          </article>
+        ))}
+      </div>
       <div className="testimonial-controls">
         <button className="testimonial-control" type="button" onClick={() => advance(-1)} aria-label="Previous testimonial"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m14 5-7 7 7 7M7 12h13" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
         <div className="flex" aria-label="Choose a testimonial">
           {testimonials.map((item, index) => (
             <button
               className="testimonial-dot"
-              data-active={index === active}
-              aria-current={index === active ? "true" : undefined}
+              data-active={index === slide.index}
+              aria-current={index === slide.index ? "true" : undefined}
               aria-label={`Show testimonial ${index + 1}: ${item[1]}`}
               key={index}
-              onClick={() => setActive(index)}
+              onClick={() => setSlide((current) => index === current.index ? current : { index, direction: Math.sign(index - current.index) })}
               type="button"
             />
           ))}
@@ -415,7 +369,7 @@ function AwardCard({ className, year }: { className: string; year: string }) {
 function SpeakerGrid() {
   return (
     <div className="speaker-section space-y-5">
-      <p className="site-eyebrow">Past speakers</p>
+      <p className="site-eyebrow">Speakers from past editions</p>
       <div className="speaker-compact-grid">
         {speakers.map((speaker) => (
           <a className="speaker-card" key={speaker.last} href={speaker.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`View ${speaker.first} ${speaker.last} on LinkedIn`}>
@@ -444,21 +398,6 @@ function SpeakerGrid() {
 }
 
 export function ImpactSection() {
-  const impactGridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const grid = impactGridRef.current;
-    if (!grid) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) grid.dataset.visible = "true";
-      },
-      { threshold: 0 }
-    );
-    observer.observe(grid);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="space-y-28">
       <section
@@ -474,7 +413,7 @@ export function ImpactSection() {
           </div>
           <div className="partner-carousel-block">
             <PartnerCarousel />
-            <p className="partner-carousel-caption">Companies represented at past BluePrint events. 2027 partners will be announced.</p>
+            <p className="partner-carousel-caption">Companies represented at past BluePrint events.</p>
           </div>
           <div className="why-partner-layout">
             <div className="why-partner-heading">
@@ -485,10 +424,7 @@ export function ImpactSection() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <span className="button-roll-window" aria-hidden="true">
-                  <span className="button-roll-label button-roll-current">View partnership package</span>
-                  <span className="button-roll-label button-roll-next">View partnership package</span>
-                </span>
+                <ButtonRollLabel label="View partnership package" />
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 <span className="sr-only">View partnership package in a new tab</span>
               </a>
@@ -539,13 +475,9 @@ export function ImpactSection() {
         <div className="impact-sticky-stage">
           <div className="impact-sticky-frame">
             <h2 className="impact-section-title text-balance">
-              Last year&apos;s numbers
+              2026 impact
             </h2>
-            <div
-              ref={impactGridRef}
-              className="impact-grid"
-              data-visible="false"
-            >
+            <div className="impact-grid">
               <StatCard
                 className="impact-attendees"
                 target={380}

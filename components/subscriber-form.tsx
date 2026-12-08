@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { ButtonRollLabel } from "@/components/button-roll-label";
 
 function BellIcon() {
   return (
@@ -46,12 +47,9 @@ export function SubscriberForm({ available }: { available: boolean }) {
   const buttonLabel = status === "submitting" ? "Adding you" : "Stay up to date";
 
   if (!available) return (
-    <div className="flex flex-col items-center gap-2 text-center">
+    <div className="flex flex-col items-end gap-2 text-right">
       <a className="subscriber-button button-roll" href="https://www.instagram.com/ubcbiztech/">
-        <span className="button-roll-window" aria-hidden="true">
-          <span className="button-roll-label button-roll-current">Follow for updates</span>
-          <span className="button-roll-label button-roll-next">Follow for updates</span>
-        </span>
+        <ButtonRollLabel label="Follow for updates" />
         <span className="sr-only">Follow for updates</span>
       </a>
       <p className="text-xs text-muted">Email updates are coming soon.</p>
@@ -64,14 +62,11 @@ export function SubscriberForm({ available }: { available: boolean }) {
       <input id="subscriber-email" name="email" type="email" autoComplete="email" placeholder="Email address" maxLength={254} required className="subscriber-input" aria-describedby="subscriber-consent" />
       <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <button className="subscriber-button button-roll" type="submit" disabled={status === "submitting"}>
-        <span className="button-roll-window" aria-hidden="true">
-          <span className="button-roll-label button-roll-current">{buttonLabel}</span>
-          <span className="button-roll-label button-roll-next">{buttonLabel}</span>
-        </span>
+        <ButtonRollLabel label={buttonLabel} />
         <BellIcon />
         <span className="sr-only">{buttonLabel}</span>
       </button>
-      <p id="subscriber-consent" className="col-span-full text-center text-xs text-muted">By signing up, you agree to receive BluePrint Tech Week email updates.</p>
+      <p id="subscriber-consent" className="text-right text-xs text-muted">By signing up, you agree to receive BluePrint Tech Week email updates.</p>
       <span className="subscriber-status" role="status" aria-live="polite">{message}</span>
     </form>
   );

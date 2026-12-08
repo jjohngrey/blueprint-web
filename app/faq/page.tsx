@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { PageIntro } from "@/components/layout-primitives";
+
+import { BLUEPRINT_REGISTRATION_URL } from "@/lib/blueprint-registration";
 
 const groups = [
   {
@@ -30,8 +33,8 @@ const groups = [
     title: "Events",
     questions: [
       {
-        question: "When can I expect the schedule and events to be released?",
-        answer: "Closer to the event date.",
+        question: "What happens each day?",
+        answer: <>See the <Link className="faq-contact-link underline" href="/#program">three-day program</Link> for Opening Night, Office Tours, and Networking.</>,
       },
     ],
   },
@@ -39,16 +42,18 @@ const groups = [
     title: "Tickets",
     questions: [
       {
-        question: "How much does a ticket cost to attend?",
-        answer: "We’re aiming to keep it as affordable as possible. You can expect ticket prices between $15 and $30.",
+        question: "How much does a ticket cost?",
+        answer: "Early bird tickets are $15.",
       },
       {
-        question: "When will tickets drop?",
-        answer: "December 1, 2026.",
+        question: "How do I register?",
+        answer: (
+          <>Open the <a className="faq-contact-link underline" href={BLUEPRINT_REGISTRATION_URL}>BizTech registration page</a> and sign in to check availability and continue.</>
+        ),
       },
       {
-        question: "What does a ticket comprise of?",
-        answer: "Access to all 3 days of events, food, meals, and everything else we have to offer.",
+        question: "What does a ticket include?",
+        answer: "Check the BizTech registration page for ticket details. Office tours have limited capacity.",
       },
     ],
   },
