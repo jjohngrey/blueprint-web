@@ -34,7 +34,7 @@ const groups = [
     questions: [
       {
         question: "What happens each day?",
-        answer: <>See the <Link className="faq-contact-link underline" href="/#program">three-day program</Link> for Opening Night, Office Tours, and the Builders Meetup and Closing Ceremony.</>,
+        answer: <>See the <Link className="faq-contact-link underline" href="/#program">three-day program</Link> for Opening Night, Office Tours, and Networking.</>,
       },
     ],
   },
@@ -43,7 +43,7 @@ const groups = [
     questions: [
       {
         question: "How much does a ticket cost?",
-        answer: "The BizTech portal lists BluePrint Tech Week at $15.",
+        answer: "Early bird tickets are $15.",
       },
       {
         question: "How do I register?",

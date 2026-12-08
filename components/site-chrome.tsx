@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-import { BLUEPRINT_REGISTRATION_URL } from "@/lib/blueprint-registration";
-
-const CONTACT_EMAIL = "blueprint@ubcbiztech.com";
 
 type ContactIconProps = {
   className?: string;
@@ -52,17 +48,14 @@ const navigation = [
   // Standalone routes parked for now:
   // ["About", "/about"],
   // ["Partners", "/partners"],
-  ["Program", "/#program"],
   ["About", "/#our-story"],
-  ["Partners", "/#our-partners"],
+  ["Partners", "/#partner-lineup"],
   ["FAQ", "/faq"],
 ] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [copyStatus, setCopyStatus] = useState<"copied" | "failed" | null>(null);
   const [navVisible, setNavVisible] = useState(true);
-  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastScrollPosition = useRef(0);
   const scrollFrame = useRef(0);
 
@@ -86,62 +79,24 @@ export function SiteHeader() {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
       cancelAnimationFrame(scrollFrame.current);
-      if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
     };
   }, [pathname]);
-
-  const copyContactEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopyStatus("copied");
-    } catch {
-      const field = document.createElement("textarea");
-      field.value = CONTACT_EMAIL;
-      field.style.position = "fixed";
-      field.style.opacity = "0";
-      document.body.appendChild(field);
-      field.select();
-      const copied = document.execCommand("copy");
-      field.remove();
-      setCopyStatus(copied ? "copied" : "failed");
-    }
-
-    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
-    feedbackTimer.current = setTimeout(() => setCopyStatus(null), 2200);
-  };
 
   return (
     <header className="site-header-sticky w-full">
       <nav className="site-scroll-navbar w-full" data-visible={navVisible} onFocusCapture={() => setNavVisible(true)}>
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-3 py-4 max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-3">
-          <div className="flex flex-wrap gap-4 max-sm:order-3 max-sm:col-span-2 max-sm:justify-center">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-3 py-4 max-sm:grid-cols-1 max-sm:gap-3">
+          <div className="flex flex-wrap gap-4 max-sm:order-2 max-sm:justify-center">
             {navigation.map(([label, href]) => (
               <Link key={href} href={href} className="site-nav-link site-nav-underline">
                 {label}
               </Link>
             ))}
           </div>
-          <div className="justify-self-center max-sm:order-1 max-sm:justify-self-start">
+          <div className="justify-self-center max-sm:order-1">
             <Link href="/" className="site-wordmark site-nav-underline">
               BluePrint Tech Week
             </Link>
-          </div>
-          <div className="relative flex items-center gap-4 justify-self-end max-sm:order-2">
-            <a className="site-nav-link site-nav-underline" href={BLUEPRINT_REGISTRATION_URL}>Register</a>
-            <a
-              href="mailto:blueprint@ubcbiztech.com?subject=BluePrint%20Tech%20Week"
-              className="site-nav-link site-nav-underline"
-              onClick={() => void copyContactEmail()}
-            >
-              Contact
-            </a>
-            <span
-              className="absolute right-0 top-full mt-1 whitespace-nowrap text-[0.625rem] text-[var(--highlight-color)] max-sm:left-1/2 max-sm:right-auto max-sm:-translate-x-1/2"
-              role="status"
-              aria-live="polite"
-            >
-              {copyStatus === "copied" ? "Email copied" : copyStatus === "failed" ? "Could not copy email" : ""}
-            </span>
           </div>
         </div>
       </nav>
@@ -149,17 +104,17 @@ export function SiteHeader() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ signup }: { signup: ReactNode }) {
   return (
     <footer id="site-footer" className="site-footer relative isolate w-full overflow-hidden border-t border-rule">
       <div className="footer-video-wrap mx-auto w-full max-w-7xl px-3 pt-8">
         <video src="/hero.mp4" aria-label="BluePrint Tech Week video" autoPlay loop muted playsInline className="block w-full rounded-lg" />
       </div>
       <div className="site-footer-inner relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-between px-3 pb-6 pt-8">
-        <div className="flex w-full justify-between gap-8 max-sm:flex-col">
+        <div className="flex w-full justify-end gap-8 text-right max-sm:flex-col max-sm:items-end sm:gap-14">
           <div className="space-y-3">
             <p className="site-eyebrow">Contacts</p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col items-end gap-2">
               <a className="site-nav-underline inline-flex w-fit items-center gap-2" href="https://www.ubcbiztech.com">
                 <GlobeIcon className="h-4 w-4 shrink-0 fill-none stroke-current stroke-[1.75]" />
                 <span>www.ubcbiztech.com</span>
@@ -177,6 +132,9 @@ export function SiteFooter() {
                 <span>blueprint@ubcbiztech.com</span>
               </a>
             </div>
+          </div>
+          <div className="w-full max-w-xs sm:self-start">
+            {signup}
           </div>
         </div>
       </div>
