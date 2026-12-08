@@ -52,6 +52,7 @@ const navigation = [
   // Standalone routes parked for now:
   // ["About", "/about"],
   // ["Partners", "/partners"],
+  ["Program", "/#program"],
   ["About", "/#our-story"],
   ["Partners", "/#our-partners"],
   ["FAQ", "/faq"],
@@ -112,7 +113,7 @@ export function SiteHeader() {
   return (
     <header className="site-header-sticky w-full">
       <nav className="site-scroll-navbar w-full" data-visible={navVisible} onFocusCapture={() => setNavVisible(true)}>
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-3 items-center gap-6 px-3 py-4 max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-3">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-3 py-4 max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-3">
           <div className="flex flex-wrap gap-4 max-sm:order-3 max-sm:col-span-2 max-sm:justify-center">
             {navigation.map(([label, href]) => (
               <Link key={href} href={href} className="site-nav-link site-nav-underline">

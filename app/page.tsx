@@ -7,6 +7,12 @@ import { SubscriberForm } from "@/components/subscriber-form";
 import { subscriberSignupAvailable } from "@/lib/subscribers";
 import { connection } from "next/server";
 
+const program = [
+  { date: "2027-01-28", label: "Thursday, January 28", title: "Opening Night", description: "Kick off Tech Week with conversations and talks from people working in tech." },
+  { date: "2027-01-29", label: "Friday, January 29", title: "Office Tours", description: "Visit Vancouver tech offices and get a look at how local teams work. Tour spots are limited." },
+  { date: "2027-01-30", label: "Saturday, January 30", title: "Builders Meetup and Closing Ceremony", description: "Meet fellow builders and close out Tech Week together." },
+];
+
 export default async function Home() {
   await connection();
   const signupAvailable = subscriberSignupAvailable();
@@ -26,9 +32,25 @@ export default async function Home() {
           </div>
           <div className="relative z-10 flex flex-col items-center gap-5">
             <p className="event-date">January 28 to 30, 2027 · Vancouver, BC</p>
-            <a className="subscriber-button" href={BLUEPRINT_REGISTRATION_URL}>Register for BluePrint</a>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              <a className="subscriber-button" href={BLUEPRINT_REGISTRATION_URL}>Register for BluePrint</a>
+              <a className="site-nav-underline inline-flex min-h-11 items-center underline underline-offset-4" href="#program">View the program</a>
+            </div>
           </div>
         </div>
+      </section>
+
+      <section id="program" aria-labelledby="program-title" className="relative z-10 scroll-mt-28 border-t border-rule py-8">
+        <h2 id="program-title" className="impact-section-title mb-8">The three-day program</h2>
+        <ol className="grid border-y border-rule md:grid-cols-3">
+          {program.map(({ date, label, title, description }) => (
+            <li key={date} className="space-y-3 py-5 md:px-5 md:first:pl-0 [&+li]:border-t [&+li]:border-rule md:[&+li]:border-l md:[&+li]:border-t-0">
+              <time dateTime={date} className="site-eyebrow">{label}</time>
+              <h3 className="text-2xl font-semibold leading-tight">{title}</h3>
+              <p className="max-w-sm leading-relaxed text-muted">{description}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <div className="relative z-40">

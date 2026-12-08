@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageIntro } from "@/components/layout-primitives";
 
 import { BLUEPRINT_REGISTRATION_URL } from "@/lib/blueprint-registration";
@@ -32,8 +33,8 @@ const groups = [
     title: "Events",
     questions: [
       {
-        question: "When can I expect the schedule and events to be released?",
-        answer: "Closer to the event date.",
+        question: "What happens each day?",
+        answer: <>See the <Link className="faq-contact-link underline" href="/#program">three-day program</Link> for Opening Night, Office Tours, and the Builders Meetup and Closing Ceremony.</>,
       },
     ],
   },
