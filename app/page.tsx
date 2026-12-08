@@ -1,6 +1,6 @@
 import { AsteroidBelt } from "@/components/asteroid-belt";
 import { LogoCloud } from "@/components/logo-cloud";
-import { AnimatedCountdown } from "@/components/ui/animated-countdown";
+import { BLUEPRINT_REGISTRATION_URL } from "@/lib/blueprint-registration";
 import { StoryScroll } from "@/components/story-scroll";
 import { ImpactSection } from "@/components/impact-section-v2";
 import { SubscriberForm } from "@/components/subscriber-form";
@@ -18,26 +18,27 @@ export default async function Home() {
         <div className="relative flex w-full flex-col items-center gap-10">
           <LogoCloud className="hero-art" />
           <div className="relative z-10 max-w-5xl text-center">
-            <h3 className="site-eyebrow mb-3">UBC BIZTECH PRESENTS</h3>
+            <p className="site-eyebrow mb-3">UBC BIZTECH PRESENTS</p>
             <h1 className="site-display-title relative isolate"><AsteroidBelt />BluePrint <span className="hero-tech-week inline-block italic">Tech Week</span></h1>
-            <h2 className="site-hero-subtitle text-balance">
-              Western Canada&apos;s largest tech conference.
-            </h2>
+            <p className="site-hero-subtitle text-balance">
+              Three days of tech talks, office tours and meeting Vancouver&apos;s builders.
+            </p>
           </div>
-          <div className="relative z-10 flex w-full flex-col items-center gap-10">
-            <div className="flex w-full flex-col items-center gap-5">
-              <p className="event-date">January 28–30, 2027 · Vancouver, BC</p>
-              <AnimatedCountdown targetDate="2027-01-28T00:00:00-08:00" />
-            </div>
-            <SubscriberForm available={signupAvailable} />
+          <div className="relative z-10 flex flex-col items-center gap-5">
+            <p className="event-date">January 28 to 30, 2027 · Vancouver, BC</p>
+            <a className="subscriber-button" href={BLUEPRINT_REGISTRATION_URL}>Register for BluePrint</a>
           </div>
         </div>
-
       </section>
 
       <div className="relative z-40">
         <StoryScroll />
       </div>
+
+      <section className="relative z-10 flex flex-col items-center gap-5 border-t border-rule py-12" aria-labelledby="event-updates">
+        <h2 id="event-updates" className="text-xl font-semibold">Get BluePrint updates</h2>
+        <SubscriberForm available={signupAvailable} />
+      </section>
 
       <hr className="section-divider relative z-10" />
 

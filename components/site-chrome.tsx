@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { BLUEPRINT_REGISTRATION_URL } from "@/lib/blueprint-registration";
+
 const CONTACT_EMAIL = "blueprint@ubcbiztech.com";
 
 type ContactIconProps = {
@@ -123,7 +125,8 @@ export function SiteHeader() {
               BluePrint Tech Week
             </Link>
           </div>
-          <div className="relative justify-self-end max-sm:order-2">
+          <div className="relative flex items-center gap-4 justify-self-end max-sm:order-2">
+            <a className="site-nav-link site-nav-underline" href={BLUEPRINT_REGISTRATION_URL}>Register</a>
             <a
               href="mailto:blueprint@ubcbiztech.com?subject=BluePrint%20Tech%20Week"
               className="site-nav-link site-nav-underline"
