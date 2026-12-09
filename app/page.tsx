@@ -7,7 +7,7 @@ import { StoryScroll } from "@/components/story-scroll";
 import { ImpactSection } from "@/components/impact-section-v2";
 import { connection } from "next/server";
 
-const ticketLabel = "EARLY bird tickets out";
+const ticketLabel = "Early bird tickets out";
 
 const program = [
   {
