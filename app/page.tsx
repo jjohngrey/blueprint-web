@@ -30,32 +30,38 @@ const program = [
   },
 ];
 
-const lineup: { company: string; participation: string; website: string; wordmark?: string; logo?: string; treatment?: "contrast" | "threshold" | "reverse" | "powell-symbol" | "telus-symbol" | "compact" }[] = [
-  { company: "Activision", website: "https://www.activision.com/", participation: "Roundtable discussion", logo: "activision.svg" },
-  { company: "adMare / M4", website: "https://admarebio.com/", participation: "Office tour", logo: "admare.png" },
+const lineup: { company: string; participation: string; website: string; featuredFrom?: keyof typeof lineupVisibility; wordmark?: string; logo?: string; treatment?: "contrast" | "threshold" | "reverse" | "powell-symbol" | "telus-symbol" | "compact" }[] = [
+  { company: "Activision", featuredFrom: "tablet", website: "https://www.activision.com/", participation: "Roundtable discussion", logo: "activision.svg" },
+  { company: "adMare / M4", featuredFrom: "tablet", website: "https://admarebio.com/", participation: "Office tour", logo: "admare.png" },
   { company: "BC + AI Club", website: "https://bc-ai.ca/", participation: "Workshop", logo: "bc-ai-club.png", treatment: "contrast" },
   { company: "Designed Forward", website: "https://designedforward.com/", participation: "Fireside", logo: "designed-forward.svg" },
   { company: "Foresight Health", website: "https://www.foresighthealth.ai/", participation: "Booth", wordmark: "Foresight" },
   { company: "Frontier Collective", website: "https://www.thefrontiercollective.com/", participation: "Panel", logo: "frontier-collective.png", treatment: "contrast" },
-  { company: "Google", website: "https://about.google/", participation: "Booth", logo: "google.svg" },
-  { company: "Gumloop", website: "https://www.gumloop.com/", participation: "Office tour", logo: "gumloop.png", treatment: "reverse" },
-  { company: "IBM", website: "https://www.ibm.com/", participation: "Office tour", logo: "ibm.svg" },
-  { company: "Industrial Light & Magic", website: "https://www.ilm.com/", participation: "Office tour", logo: "ilm.png", treatment: "contrast" },
+  { company: "Google", featuredFrom: "mobile", website: "https://about.google/", participation: "Booth", logo: "google.svg" },
+  { company: "Gumloop", featuredFrom: "tablet", website: "https://www.gumloop.com/", participation: "Office tour", logo: "gumloop.png", treatment: "reverse" },
+  { company: "IBM", featuredFrom: "mobile", website: "https://www.ibm.com/", participation: "Office tour", logo: "ibm.svg" },
+  { company: "Industrial Light & Magic", featuredFrom: "mobile", website: "https://www.ilm.com/", participation: "Office tour", logo: "ilm.png", treatment: "contrast" },
   { company: "Intern Insider", website: "https://interninsider.me/", participation: "Booth", logo: "intern-insider.png", treatment: "reverse" },
   { company: "Jane App", website: "https://jane.app/", participation: "Roundtable discussion", logo: "jane.png" },
   { company: "Lovable", website: "https://lovable.dev/", participation: "Builder meetup", logo: "lovable.svg" },
   { company: "Magnet Forensics", website: "https://www.magnetforensics.com/", participation: "Fireside", logo: "magnet-forensics.svg", treatment: "reverse" },
-  { company: "Microsoft", website: "https://www.microsoft.com/", participation: "Booth", logo: "microsoft.svg" },
+  { company: "Microsoft", featuredFrom: "mobile", website: "https://www.microsoft.com/", participation: "Booth", logo: "microsoft.svg" },
   { company: "n8n", website: "https://n8n.io/", participation: "Builder meetup", logo: "n8n.svg", treatment: "compact" },
-  { company: "Netflix", website: "https://about.netflix.com/", participation: "Coffee chat", logo: "netflix.svg" },
-  { company: "Nutanix", website: "https://www.nutanix.com/", participation: "Office tour", logo: "nutanix.png" },
+  { company: "Netflix", featuredFrom: "mobile", website: "https://about.netflix.com/", participation: "Coffee chat", logo: "netflix.svg" },
+  { company: "Nutanix", featuredFrom: "mobile", website: "https://www.nutanix.com/", participation: "Office tour", logo: "nutanix.png" },
   { company: "Powell Street Research", website: "https://www.powellstreetresearch.com/", participation: "Panel", logo: "powell-street-research.png", treatment: "powell-symbol" },
-  { company: "Salesforce", website: "https://www.salesforce.com/", participation: "Office tour", logo: "salesforce.svg", treatment: "reverse" },
-  { company: "Square One Insurance", website: "https://www.squareone.ca/", participation: "Booth", logo: "square-one.png" },
+  { company: "Salesforce", featuredFrom: "mobile", website: "https://www.salesforce.com/", participation: "Office tour", logo: "salesforce.svg", treatment: "reverse" },
+  { company: "Square One Insurance", featuredFrom: "tablet", website: "https://www.squareone.ca/", participation: "Booth", logo: "square-one.png" },
   { company: "Tavily / Nebius", website: "https://www.tavily.com/", participation: "Builder meetup", logo: "tavily.svg", treatment: "contrast" },
-  { company: "TELUS", website: "https://www.telus.com/", participation: "Office tour", logo: "telus.png", treatment: "telus-symbol" },
+  { company: "TELUS", featuredFrom: "mobile", website: "https://www.telus.com/", participation: "Office tour", logo: "telus.png", treatment: "telus-symbol" },
   { company: "Visier", website: "https://www.visier.com/", participation: "Roundtable discussion", logo: "visier.png", treatment: "threshold" },
 ];
+
+const lineupVisibility = {
+  mobile: "",
+  tablet: "hidden sm:list-item",
+  desktop: "hidden lg:list-item",
+};
 
 export default async function Home() {
   await connection();
@@ -106,8 +112,8 @@ export default async function Home() {
       <section id="partner-lineup" aria-labelledby="lineup-title" className="relative z-10 scroll-mt-28 space-y-6 pb-8">
         <h2 id="lineup-title" className="impact-section-title">2027 partners featuring</h2>
         <ul className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
-          {lineup.map(({ company, participation, website, wordmark, logo, treatment }) => (
-            <li key={company} className="border-b border-rule">
+          {lineup.map(({ company, participation, website, featuredFrom = "desktop", wordmark, logo, treatment }) => (
+            <li key={company} className={`border-b border-rule ${lineupVisibility[featuredFrom]}`}>
               <a href={website} className="partner-lineup-link">
                 {logo && (
                   <div className="partner-lineup-logo" data-treatment={treatment}>
