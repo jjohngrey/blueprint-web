@@ -419,7 +419,7 @@ export function ImpactSection() {
             <div className="why-partner-heading">
               <h2 className="text-balance">Why partner.</h2>
               <a
-                href="https://drive.google.com/file/d/1EJk7pqLWyb52iTiXHVL-3F0QkUm_GfzP/view"
+                href="https://drive.google.com/file/d/1wUM-Cc48KIVXdOzm3LyitYlD0DXPy_65/view?usp=sharing"
                 className="partner-cta button-roll"
                 target="_blank"
                 rel="noreferrer"
@@ -531,7 +531,16 @@ export function ImpactSection() {
                 target="_blank"
               >
                 <div className="impact-news-content">
-                  <p className="site-eyebrow">Featured on Global News</p>
+                  <div className="impact-news-header">
+                    <p className="site-eyebrow">Featured on Global News</p>
+                    <Image
+                      className="impact-news-logo"
+                      src="/global-news-logo.svg"
+                      alt=""
+                      width={88}
+                      height={49}
+                    />
+                  </div>
                   <div className="impact-news-footer">
                     <HairlineFigure variant="television" />
                     <span className="impact-news-arrow" aria-hidden="true">
