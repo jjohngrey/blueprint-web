@@ -3,7 +3,6 @@ import { ButtonRollLabel } from "@/components/button-roll-label";
 import { AsteroidBelt } from "@/components/asteroid-belt";
 import { LogoCloud } from "@/components/logo-cloud";
 import { BLUEPRINT_REGISTRATION_URL } from "@/lib/blueprint-registration";
-import { StoryScroll } from "@/components/story-scroll";
 import { ImpactSection } from "@/components/impact-section-v2";
 import { connection } from "next/server";
 
@@ -66,36 +65,31 @@ const lineupVisibility = {
 export default async function Home() {
   await connection();
   return (
-    <main className="landing-page relative isolate mx-auto flex w-full max-w-7xl flex-col gap-16 px-3 pb-26">
+    <main className="relative isolate mx-auto flex w-full max-w-7xl flex-col gap-16 px-3 pb-10 sm:pb-14">
       <div className="scroll-edge-fade scroll-edge-fade-top" aria-hidden="true" />
       <div className="scroll-edge-fade scroll-edge-fade-bottom" aria-hidden="true" />
       <section data-hero-section className="relative z-10 flex min-h-[calc(100svh-2.5rem)] flex-col items-center justify-center gap-10 py-16">
         <div className="relative flex w-full flex-col items-center gap-6">
           <LogoCloud className="hero-art" />
-          <div className="relative z-10 max-w-5xl text-center">
-            <p className="site-eyebrow mb-3">UBC BIZTECH PRESENTS</p>
-            <h1 className="site-display-title relative isolate"><AsteroidBelt />BluePrint <span className="hero-tech-week inline-block italic">Tech Week</span></h1>
-            <p className="site-hero-subtitle mt-2 text-balance">
+          <div className="relative z-10 flex max-w-5xl flex-col items-center gap-8 text-center [&>p]:[text-box:trim-both_cap_alphabetic] [&>h1]:[text-box:trim-both_cap_alphabetic]">
+            <p className="site-eyebrow">UBC BIZTECH PRESENTS</p>
+            <h1 className="site-display-title relative isolate text-balance"><AsteroidBelt />BluePrint <span className="hero-tech-week inline-block italic">Tech Week</span></h1>
+            <p className="site-hero-subtitle text-balance">
               Dare to imagine.
             </p>
-            <p className="event-date mt-2">January 28–30, 2027</p>
-          </div>
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <a className="subscriber-button button-roll" href={BLUEPRINT_REGISTRATION_URL} aria-label={ticketLabel}>
-                <ButtonRollLabel label={ticketLabel} />
-                <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                  <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-              <a className="site-nav-underline inline-flex min-h-11 items-center" href="#program">What we will feature</a>
-            </div>
+            <p className="event-date">January 28–30, 2027</p>
+            <a className="subscriber-button button-roll" href={BLUEPRINT_REGISTRATION_URL} aria-label={ticketLabel}>
+              <ButtonRollLabel label={ticketLabel} />
+              <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
           </div>
         </div>
       </section>
 
-      <section id="program" aria-labelledby="program-title" className="relative z-10 scroll-mt-28 border-t border-rule py-8">
-        <h2 id="program-title" className="impact-section-title mb-8">Event program</h2>
+      <section id="program" aria-labelledby="program-title" className="relative z-40 scroll-mt-28 border-t border-rule">
+        <h2 id="program-title" className="sticky-section-label sticky-section-label-overlay site-eyebrow flex items-center">Event program</h2>
         <ol className="grid border-y border-rule md:grid-cols-3">
           {program.map(({ date, label, title, description }, index) => (
             <li key={date} className="space-y-3 py-5 md:px-5 md:first:pl-0 [&+li]:border-t [&+li]:border-rule md:[&+li]:border-l md:[&+li]:border-t-0">
@@ -109,8 +103,8 @@ export default async function Home() {
         </ol>
       </section>
 
-      <section id="partner-lineup" aria-labelledby="lineup-title" className="relative z-10 scroll-mt-28 space-y-6 pb-8">
-        <h2 id="lineup-title" className="impact-section-title">2027 partners featuring</h2>
+      <section id="partner-lineup" aria-labelledby="lineup-title" className="relative z-40 scroll-mt-28 border-t border-rule pb-8">
+        <h2 id="lineup-title" className="sticky-section-label sticky-section-label-overlay site-eyebrow flex items-center">2027 partners featuring</h2>
         <ul className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-4">
           {lineup.map(({ company, participation, website, featuredFrom = "desktop", wordmark, logo, treatment }) => (
             <li key={company} className={`border-b border-rule ${lineupVisibility[featuredFrom]}`}>
@@ -138,12 +132,8 @@ export default async function Home() {
             </li>
           ))}
         </ul>
-        <p className="text-center text-lg text-muted">and many more...</p>
+        <p className="mt-6 text-center text-lg text-muted">and many more...</p>
       </section>
-
-      <div className="relative z-40">
-        <StoryScroll />
-      </div>
 
       <hr className="section-divider relative z-10" />
 

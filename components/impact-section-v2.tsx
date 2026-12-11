@@ -397,163 +397,164 @@ function SpeakerGrid() {
   );
 }
 
+export function PastPartnersSection() {
+  return (
+    <section
+      id="our-partners"
+      className="scroll-mt-28"
+    >
+      <div className="sticky-section-label">
+        <h1 className="site-eyebrow">Past partners &amp; represented companies</h1>
+      </div>
+      <div className="space-y-16 pb-8 pt-8">
+        <div className="partner-intro">
+          <a className="impact-section-title partner-email-link" href="mailto:blueprint@ubcbiztech.com?subject=BluePrint%20Tech%20Week%20Partnership">Partner with BluePrint. <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+        </div>
+        <div className="partner-carousel-block">
+          <PartnerCarousel />
+          <p className="partner-carousel-caption">Companies represented at past BluePrint events.</p>
+        </div>
+        <div className="why-partner-layout">
+          <div className="why-partner-heading">
+            <h2 className="text-balance">Why partner.</h2>
+            <a
+              href="https://drive.google.com/file/d/1wUM-Cc48KIVXdOzm3LyitYlD0DXPy_65/view?usp=sharing"
+              className="partner-cta button-roll"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <ButtonRollLabel label="View partnership package" />
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <span className="sr-only">View partnership package in a new tab</span>
+            </a>
+          </div>
+          <div className="partner-benefit-grid">
+            <BenefitCard index={0} />
+            <div className="partner-benefit-image">
+              <Image
+                alt="Students and industry partners connecting at BluePrint"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                src="/why-partner/meet-and-recruit.webp"
+              />
+            </div>
+            <BenefitCard index={2} />
+            <div className="partner-benefit-image">
+              <Image
+                alt="Industry speaker presenting at a BizTech event"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                src="/why-partner/build-visibility.webp"
+              />
+            </div>
+            <BenefitCard index={1} />
+            <div className="partner-benefit-image partner-benefit-image-share">
+              <Image
+                alt="Students exploring a partner demonstration"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                src="/why-partner/share-work.webp"
+              />
+            </div>
+          </div>
+        </div>
+        <SpeakerGrid />
+      </div>
+    </section>
+  );
+}
+
 export function ImpactSection() {
   return (
-    <div className="space-y-28">
-      <section
-        id="our-partners"
-        className="scroll-mt-28"
-      >
-        <div className="sticky-section-label">
-          <p className="site-eyebrow">Past partners &amp; represented companies</p>
-        </div>
-        <div className="space-y-16 pb-8 pt-8">
-          <div className="partner-intro">
-            <a className="impact-section-title partner-email-link" href="mailto:blueprint@ubcbiztech.com?subject=BluePrint%20Tech%20Week%20Partnership">Partner with BluePrint. <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-          </div>
-          <div className="partner-carousel-block">
-            <PartnerCarousel />
-            <p className="partner-carousel-caption">Companies represented at past BluePrint events.</p>
-          </div>
-          <div className="why-partner-layout">
-            <div className="why-partner-heading">
-              <h2 className="text-balance">Why partner.</h2>
-              <a
-                href="https://drive.google.com/file/d/1wUM-Cc48KIVXdOzm3LyitYlD0DXPy_65/view?usp=sharing"
-                className="partner-cta button-roll"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <ButtonRollLabel label="View partnership package" />
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                <span className="sr-only">View partnership package in a new tab</span>
-              </a>
-            </div>
-            <div className="partner-benefit-grid">
-              <BenefitCard index={0} />
-              <div className="partner-benefit-image">
-                <Image
-                  alt="Students and industry partners connecting at BluePrint"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  src="/why-partner/meet-and-recruit.webp"
-                />
+    <section
+      id="our-impact"
+      data-impact-section
+      className="scroll-mt-28"
+    >
+      <div className="sticky-section-label">
+        <p className="site-eyebrow">Our impact</p>
+      </div>
+      <div className="impact-sticky-stage">
+        <div className="impact-sticky-frame">
+          <h2 className="impact-section-title text-balance">
+            2026 impact
+          </h2>
+          <div className="impact-grid">
+            <StatCard
+              className="impact-attendees"
+              target={380}
+              suffix="+"
+              label="Attendee registrations"
+              graphic="registrations"
+            />
+            <StatCard
+              className="impact-partners"
+              target={100}
+              suffix="+"
+              label="Partners"
+              graphic="partners"
+            />
+            <StatCard
+              className="impact-nps"
+              target={87}
+              suffix="%"
+              label="Net promoter score"
+              graphic="satisfaction"
+            />
+            <article className="impact-card impact-faculties">
+              <div className="impact-faculty-heading">
+                <h3 className="text-xl">Faculty representation</h3>
+                <hr className="impact-faculty-divider" />
+                <HairlineFigure variant="faculty" />
               </div>
-              <BenefitCard index={2} />
-              <div className="partner-benefit-image">
-                <Image
-                  alt="Industry speaker presenting at a BizTech event"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  src="/why-partner/build-visibility.webp"
-                />
-              </div>
-              <BenefitCard index={1} />
-              <div className="partner-benefit-image partner-benefit-image-share">
-                <Image
-                  alt="Students exploring a partner demonstration"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  src="/why-partner/share-work.webp"
-                />
-              </div>
-            </div>
-          </div>
-          <SpeakerGrid />
-        </div>
-      </section>
-
-      <hr className="section-divider" />
-      <section
-        id="our-impact"
-        data-impact-section
-        className="scroll-mt-28"
-      >
-        <div className="sticky-section-label">
-          <p className="site-eyebrow">Our impact</p>
-        </div>
-        <div className="impact-sticky-stage">
-          <div className="impact-sticky-frame">
-            <h2 className="impact-section-title text-balance">
-              2026 impact
-            </h2>
-            <div className="impact-grid">
-              <StatCard
-                className="impact-attendees"
-                target={380}
-                suffix="+"
-                label="Attendee registrations"
-                graphic="registrations"
-              />
-              <StatCard
-                className="impact-partners"
-                target={100}
-                suffix="+"
-                label="Partners"
-                graphic="partners"
-              />
-              <StatCard
-                className="impact-nps"
-                target={87}
-                suffix="%"
-                label="Net promoter score"
-                graphic="satisfaction"
-              />
-              <article className="impact-card impact-faculties">
-                <div className="impact-faculty-heading">
-                  <h3 className="text-xl">Faculty representation</h3>
-                  <hr className="impact-faculty-divider" />
-                  <HairlineFigure variant="faculty" />
-                </div>
-                <dl className="impact-faculty-list">
-                  {facultyMix.map(([faculty, value]) => (
-                    <div key={faculty} data-faculty-label={faculty} tabIndex={0}>
-                      <dt>{faculty}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-              <AwardCard className="impact-award-2025" year="2025" />
-              <AwardCard className="impact-award-2026" year="2026" />
-              <StatCard
-                className="impact-impressions"
-                target={1.3}
-                suffix="M+"
-                decimals={1}
-                label="Social media impressions"
-                graphic="megaphone"
-              />
-              <a
-                className="impact-card impact-news"
-                href="https://globalnews.ca/video/11648924/ubc-biztechs-2026-blueprint-conference"
-                rel="noreferrer"
-                target="_blank"
-              >
-                <div className="impact-news-content">
-                  <div className="impact-news-header">
-                    <p className="site-eyebrow">Featured on Global News</p>
-                    <Image
-                      className="impact-news-logo"
-                      src="/global-news-logo.svg"
-                      alt=""
-                      width={88}
-                      height={49}
-                    />
+              <dl className="impact-faculty-list">
+                {facultyMix.map(([faculty, value]) => (
+                  <div key={faculty} data-faculty-label={faculty} tabIndex={0}>
+                    <dt>{faculty}</dt>
+                    <dd>{value}</dd>
                   </div>
-                  <div className="impact-news-footer">
-                    <HairlineFigure variant="television" />
-                    <span className="impact-news-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </div>
+                ))}
+              </dl>
+            </article>
+            <AwardCard className="impact-award-2025" year="2025" />
+            <AwardCard className="impact-award-2026" year="2026" />
+            <StatCard
+              className="impact-impressions"
+              target={1.3}
+              suffix="M+"
+              decimals={1}
+              label="Social media impressions"
+              graphic="megaphone"
+            />
+            <a
+              className="impact-card impact-news"
+              href="https://globalnews.ca/video/11648924/ubc-biztechs-2026-blueprint-conference"
+              rel="noreferrer"
+              target="_blank"
+            >
+              <div className="impact-news-content">
+                <div className="impact-news-header">
+                  <p className="site-eyebrow">Featured on Global News</p>
+                  <Image
+                    className="impact-news-logo"
+                    src="/global-news-logo.svg"
+                    alt=""
+                    width={88}
+                    height={49}
+                  />
                 </div>
-              </a>
-            </div>
+                <div className="impact-news-footer">
+                  <HairlineFigure variant="television" />
+                  <span className="impact-news-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
-        <TestimonialCarousel />
-      </section>
-    </div>
+      </div>
+      <TestimonialCarousel />
+    </section>
   );
 }

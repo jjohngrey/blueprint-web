@@ -66,8 +66,8 @@ export function SubscriberForm({ available }: { available: boolean }) {
         <BellIcon />
         <span className="sr-only">{buttonLabel}</span>
       </button>
-      <p id="subscriber-consent" className="text-right text-xs text-muted">By signing up, you agree to receive BluePrint Tech Week email updates.</p>
-      <span className="subscriber-status" role="status" aria-live="polite">{message}</span>
+      <p id="subscriber-consent" className="col-span-full text-xs text-muted">I agree to receive BluePrint email updates.</p>
+      <span className="subscriber-status col-span-full" role="status" aria-live="polite">{message}</span>
     </form>
   );
 }

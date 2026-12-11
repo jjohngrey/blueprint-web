@@ -65,6 +65,7 @@ export function StoryScroll() {
 
       const storyPages = Array.from(section.querySelectorAll<HTMLElement>("[data-story-page]"));
       const focusLine = window.innerHeight * 0.5;
+      const revealLine = window.innerHeight * 0.65;
       let activePage = 0;
 
       storyPages.forEach((page, pageIndex) => {
@@ -82,7 +83,7 @@ export function StoryScroll() {
           }
 
           const { top: lineTop, height: lineHeightTotal } = line.getBoundingClientRect();
-          const litHeight = Math.min(lineHeightTotal, Math.max(0, focusLine - lineTop));
+          const litHeight = Math.min(lineHeightTotal, Math.max(0, revealLine - lineTop));
           fill.style.clipPath = `inset(0 0 ${lineHeightTotal - litHeight}px 0)`;
         });
       });
@@ -115,9 +116,8 @@ export function StoryScroll() {
 
   return (
     <section id="our-story" ref={sectionRef} data-story-section className="relative scroll-mt-8">
-      <hr className="section-divider" />
-      <div data-story-label className="sticky-section-label sticky-section-label-story flex items-center gap-4">
-        <p className="site-eyebrow">Our story</p>
+      <div data-story-label className="sticky-section-label sticky-section-label-overlay flex items-center gap-4">
+        <h1 className="site-eyebrow">Our story</h1>
         <ol aria-label="Story progress" className="flex items-center gap-1.5">
           {pages.map((_, index) => (
             <li key={index} aria-label={`Story page ${index + 1}`}>
@@ -137,7 +137,7 @@ export function StoryScroll() {
           key={index}
           className="story-page"
         >
-          <div className="grid grid-cols-2 items-center gap-10 py-20 max-md:grid-cols-1 max-md:gap-8 max-md:py-12">
+          <div className="story-page-content grid grid-cols-2 items-center gap-10 py-20 max-md:grid-cols-1 max-md:gap-8 max-md:py-12">
             <div className="max-w-xl space-y-3 text-2xl leading-tight sm:text-3xl">
               {page.paragraphs.map((paragraph, paragraphIndex) => (
                 <p className="story-line" data-story-line key={paragraphIndex}>

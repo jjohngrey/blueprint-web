@@ -45,11 +45,8 @@ function EmailIcon({ className }: ContactIconProps) {
 }
 
 const navigation = [
-  // Standalone routes parked for now:
-  // ["About", "/about"],
-  // ["Partners", "/partners"],
-  ["About", "/#our-story"],
-  ["Partners", "/#partner-lineup"],
+  ["About", "/our-story"],
+  ["Partners", "/partners"],
   ["FAQ", "/faq"],
 ] as const;
 
@@ -111,10 +108,10 @@ export function SiteFooter({ signup }: { signup: ReactNode }) {
         <video src="/hero.mp4" aria-label="BluePrint Tech Week video" autoPlay loop muted playsInline className="block w-full rounded-lg" />
       </div>
       <div className="site-footer-inner relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-between px-3 pb-6 pt-8">
-        <div className="flex w-full justify-end gap-8 text-right max-sm:flex-col max-sm:items-end sm:gap-14">
-          <div className="space-y-3">
+        <div className="flex w-full flex-col gap-8 sm:flex-row sm:justify-between sm:gap-14">
+          <div className="space-y-3 text-left">
             <p className="site-eyebrow">Contacts</p>
-            <div className="flex flex-col items-end gap-2">
+            <div className="flex flex-col items-start gap-2">
               <a className="site-nav-underline inline-flex w-fit items-center gap-2" href="https://www.ubcbiztech.com">
                 <GlobeIcon className="h-4 w-4 shrink-0 fill-none stroke-current stroke-[1.75]" />
                 <span>www.ubcbiztech.com</span>
@@ -133,7 +130,7 @@ export function SiteFooter({ signup }: { signup: ReactNode }) {
               </a>
             </div>
           </div>
-          <div className="w-full max-w-xs sm:self-start">
+          <div className="w-full max-w-md self-end text-right sm:self-start">
             {signup}
           </div>
         </div>
