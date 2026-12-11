@@ -61,7 +61,7 @@ const groups = [
 
 export default function FaqPage() {
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-20 px-3 py-20">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-20 px-3 py-20">
       <section className="space-y-10">
         <PageIntro eyebrow="Frequently asked questions" title="Questions." />
       </section>
@@ -79,7 +79,7 @@ export default function FaqPage() {
             </dl>
           </div>
         ))}
-        <p className="border-t border-rule pt-10 text-lg">
+        <p className="text-lg">
           Other questions?{" "}
           <a className="faq-contact-link site-nav-underline" href="mailto:blueprint@ubcbiztech.com">
             blueprint@ubcbiztech.com
