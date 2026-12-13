@@ -15,7 +15,7 @@ export function AsteroidBelt() {
       if (cancelled) return;
       let renderer: Three.WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, depth: false, powerPreference: "low-power" });
       } catch {
         return;
       }
@@ -26,83 +26,94 @@ export function AsteroidBelt() {
       orbit.rotation.set(0.34, 0, 0.22, "ZXY");
       scene.add(orbit);
 
-      const alphabet = ".:+*%&#@";
-      const sheet = document.createElement("canvas");
-      const cell = 64;
-      sheet.width = cell * alphabet.length;
-      sheet.height = cell;
-      const pen = sheet.getContext("2d");
-      if (!pen) { renderer.dispose(); return; }
-      pen.font = "bold 52px monospace";
-      pen.textAlign = "center";
-      pen.textBaseline = "middle";
-      pen.fillStyle = "#d4edff";
-      Array.from(alphabet).forEach((symbol, i) => pen.fillText(symbol, (i + 0.5) * cell, cell / 2));
-
       const positions: number[] = [];
-      const offsets: number[] = [];
-      const uvs: number[] = [];
-      const corners = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
-      // The Sandbox posters have long spiral arms with denser type near the core.
+      const sizes: number[] = [];
+      const phases: number[] = [];
+      const particlesPerArm = 800;
       let seed = 18;
       const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
       for (let arm = 0; arm < 3; arm++) {
-        for (let i = 0; i < 150; i++) {
-          const t = (i + random()) / 150;
+        for (let i = 0; i < particlesPerArm; i++) {
+          const t = (i + random()) / particlesPerArm;
           const angle = t * 6.4 + arm * Math.PI * 2 / 3;
           const radius = 0.15 + 2.7 * t + (random() - 0.5) * 0.16;
           const lift = (random() - 0.5) * 0.1;
-          const size = 0.045 + random() ** 2 * 0.13;
-          const glyph = Math.floor(random() * alphabet.length);
-          for (const [u, v] of corners) {
-            positions.push(radius * Math.cos(angle), lift, radius * Math.sin(angle));
-            offsets.push((u - 0.5) * size, (v - 0.5) * size);
-            uvs.push((glyph + u) / alphabet.length, v);
-          }
+          positions.push(radius * Math.cos(angle), lift, radius * Math.sin(angle));
+          phases.push(random() * Math.PI * 2);
+          sizes.push(2.5 + random() ** 2 * 6);
         }
       }
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-      geometry.setAttribute("offset", new THREE.Float32BufferAttribute(offsets, 2));
-      geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-      const atlas = new THREE.CanvasTexture(sheet);
-      atlas.colorSpace = THREE.SRGBColorSpace;
+      geometry.setAttribute("diameter", new THREE.Float32BufferAttribute(sizes, 1));
+      geometry.setAttribute("phase", new THREE.Float32BufferAttribute(phases, 1));
       const surface = new THREE.ShaderMaterial({
-        uniforms: { atlas: { value: atlas } },
+        uniforms: {
+          scale: { value: 1 },
+          elapsed: { value: 0 },
+        },
         transparent: true,
         depthWrite: false,
         vertexShader: `
-          attribute vec2 offset;
-          varying vec2 atlasUV;
+          attribute float diameter;
+          attribute float phase;
+          uniform float scale, elapsed;
+          varying float brightness;
           void main() {
-            atlasUV = uv;
-            vec4 center = modelViewMatrix * vec4(position, 1.0);
-            center.xy += offset;
+            float radius = length(position.xz);
+            float wave = elapsed * (0.45 + 0.25 * sin(phase)) + phase;
+            // Bound the extra orbital travel so the spiral never winds apart.
+            float angle = 0.28 * sin(elapsed * 0.18) / (radius + 0.5);
+            angle += 0.035 * sin(wave);
+            float c = cos(angle), s = sin(angle);
+            vec3 star = position;
+            star.xz = mat2(c, -s, s, c) * star.xz;
+            star.y += 0.035 * sin(wave * 1.3);
+            vec4 center = modelViewMatrix * vec4(star, 1.0);
+            brightness = clamp((0.86 + 0.14 * sin(wave * 2.3)) * (1.0 + 0.1 * center.z + 0.1 * length(cameraPosition)), 0.45, 1.0);
             gl_Position = projectionMatrix * center;
+            gl_PointSize = diameter * scale / -center.z;
           }`,
         fragmentShader: `
-          uniform sampler2D atlas;
-          varying vec2 atlasUV;
+          varying float brightness;
           void main() {
-            gl_FragColor = texture2D(atlas, atlasUV);
-            #include <colorspace_fragment>
+            vec2 offset = gl_PointCoord - 0.5;
+            float r2 = dot(offset, offset) * 4.0;
+            if (r2 >= 1.0) discard;
+            float glow = exp(-r2 * 5.0) * 0.85 + (1.0 - r2) * 0.15;
+            gl_FragColor = vec4(0.83, 0.93, 1.0, glow * brightness);
           }`,
       });
-      const belt = new THREE.Mesh(geometry, surface);
+      const belt = new THREE.Points(geometry, surface);
       orbit.add(belt);
 
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
-      let visible = true;
+      const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+      let visible = false;
+      let lost = false;
+      let frameInterval = 0;
       let last = 0;
       function draw(time: number) {
-        if (last && !motion.matches) belt.rotation.y += Math.min(time - last, 100) * 0.00006;
+        if (last && time - last < frameInterval - 1) return;
+        const dt = last ? Math.min(time - last, 100) / 1000 : 0;
+        surface.uniforms.elapsed.value += dt;
+        belt.rotation.y = surface.uniforms.elapsed.value * 0.06;
         last = time;
         renderer.render(scene, camera);
       }
       function update() {
         last = 0;
-        renderer.setAnimationLoop(visible && !motion.matches ? draw : null);
-        draw(0);
+        const active = visible && !document.hidden && !lost;
+        renderer.setAnimationLoop(active && !motion.matches ? draw : null);
+        if (active) draw(0);
+      }
+      function contextLost() {
+        lost = true;
+        update();
+      }
+      function contextRestored() {
+        lost = false;
+        resize();
       }
       function resize() {
         const { width, height } = canvas.getBoundingClientRect();
@@ -110,7 +121,11 @@ export function AsteroidBelt() {
         camera.aspect = width / height;
         camera.position.z = Math.max(6.4, 12.2 / camera.aspect);
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        const compact = width < 768 || !finePointer.matches;
+        frameInterval = 1000 / (compact ? 30 : 60);
+        const budget = compact ? 500_000 : 1_600_000;
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5, Math.sqrt(budget / (width * height))));
+        surface.uniforms.scale.value = renderer.getPixelRatio() * camera.position.z * Math.min(1, width / 800 + 0.25);
         renderer.setSize(width, height, false);
         update();
       }
@@ -118,15 +133,20 @@ export function AsteroidBelt() {
       observer.observe(canvas);
       const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
       intersection.observe(canvas);
+      document.addEventListener("visibilitychange", update);
+      canvas.addEventListener("webglcontextlost", contextLost);
+      canvas.addEventListener("webglcontextrestored", contextRestored);
       motion.addEventListener("change", update);
       resize();
       dispose = () => {
         observer.disconnect();
         intersection.disconnect();
+        document.removeEventListener("visibilitychange", update);
+        canvas.removeEventListener("webglcontextlost", contextLost);
+        canvas.removeEventListener("webglcontextrestored", contextRestored);
         motion.removeEventListener("change", update);
         renderer.setAnimationLoop(null);
         geometry.dispose();
-        atlas.dispose();
         surface.dispose();
         renderer.dispose();
       };

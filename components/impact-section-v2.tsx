@@ -177,9 +177,37 @@ function AnimatedStat({
 }
 
 function PartnerCarousel() {
+  const track = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  function easeSpeed(target: number) {
+    cancelAnimationFrame(frame.current);
+    const animation = track.current?.getAnimations()[0];
+    if (!animation) return; // Reduced motion disables the marquee.
+
+    const initial = animation.playbackRate;
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, Math.max(0, now - start) / 320);
+      const eased = progress * progress * (3 - 2 * progress);
+      animation.updatePlaybackRate(initial + (target - initial) * eased);
+      if (progress < 1) frame.current = requestAnimationFrame(step);
+    };
+    frame.current = requestAnimationFrame(step);
+  }
+
   return (
-    <div className="partner-carousel" data-visible="true">
-      <div className="partner-track">
+    <div
+      className="partner-carousel"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") easeSpeed(0.3);
+      }}
+      onPointerLeave={() => easeSpeed(1)}
+      onPointerCancel={() => easeSpeed(1)}
+    >
+      <div ref={track} className="partner-track">
         {[false, true].map((duplicate) => (
           <div
             className="partner-group"

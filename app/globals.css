@@ -30,12 +30,114 @@ html {
   scroll-behavior: smooth;
 }
 
+.program-session {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  border-top: 1px solid rgb(217 225 255 / 0.12);
+  letter-spacing: -0.02em;
+}
+
+.program-format {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #bbd6ff;
+  background: rgb(113 165 255 / 0.13);
+}
+
+.program-format[data-format="Masterclass"] {
+  color: #d4c3ff;
+  background: rgb(175 135 255 / 0.14);
+}
+
+.program-format[data-format="Fireside Chat"] {
+  color: #ffcbb3;
+  background: rgb(255 157 107 / 0.12);
+}
+
+.program-format[data-format="Keynote"] {
+  color: #a9efdf;
+  background: rgb(96 221 196 / 0.12);
+}
+
+.program-session::before {
+  content: "";
+  position: absolute;
+  top: 1.16rem;
+  left: 0;
+  width: 0.6rem;
+  aspect-ratio: 1;
+  background: #c1d2ff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .program-session {
+      animation: program-rise auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .program-session::before {
+      transition: transform 320ms ease-out, opacity 180ms;
+    }
+
+    .program-session:hover::before {
+      opacity: 1;
+      transform: rotate(90deg) scale(1.4);
+    }
+
+    .program-session::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b4cbff, transparent);
+      transform-origin: left;
+      transform: scaleX(0);
+      opacity: 0;
+      transition: opacity 180ms, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .program-session:hover::after {
+      transform: scaleX(1);
+      opacity: 0.65;
+    }
+  }
+}
+
+@keyframes program-rise {
+  from {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .site-wordmark,
 .site-nav-link,
 .site-eyebrow {
   font-family: var(--font-schibsted), Arial, sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
+}
+
+.site-scroll-navbar,
+.site-eyebrow {
   text-transform: uppercase;
 }
 
@@ -64,6 +166,7 @@ html {
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.site-nav-link[aria-current="page"]::after,
 .site-nav-underline:hover::after,
 .site-nav-underline:focus-visible::after {
   transform: scaleX(1);
@@ -317,12 +420,13 @@ html {
 }
 
 .story-progress-dot {
-  background: var(--rule-color);
-  transition: background-color 150ms ease-out;
+  opacity: 0.32;
+  background: var(--highlight-color);
 }
 
 .story-progress-dot[data-active="true"] {
-  background: var(--highlight-color);
+  opacity: 1;
+  transform: scale(1.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -380,6 +484,7 @@ html {
 .site-hero-subtitle {
   font: 400 clamp(1.35rem, 4.5vw, 45px) / 1.2 var(--font-schibsted), Arial, sans-serif;
   letter-spacing: -0.05em;
+  white-space: nowrap;
 }
 
 .partner-carousel {
@@ -467,11 +572,6 @@ html {
   width: max-content;
   transform: translate3d(0, 0, 0);
   animation: partner-marquee 56s linear infinite;
-  animation-play-state: paused;
-}
-
-.partner-carousel[data-visible="true"] .partner-track {
-  animation-play-state: running;
 }
 
 .partner-group {
@@ -1505,8 +1605,7 @@ body:has(.site-scroll-navbar[data-visible="false"]) .impact-sticky-frame {
   height: clamp(17rem, 43vw, 31rem);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  opacity: 0.14;
-  filter: blur(1.25px);
+  opacity: 0.24;
 }
 .title-spiral canvas { display: block; width: 100%; height: 100%; }
 
@@ -1636,4 +1735,82 @@ body:has(.site-scroll-navbar[data-visible="false"]) .impact-sticky-frame {
   object-fit: fill;
   clip-path: inset(0 52% 0 0);
   transform: translateY(-50%);
+}
+
+/* Keep each question and its answer visually connected across the two columns. */
+.faq-row {
+  position: relative;
+  isolation: isolate;
+}
+
+.faq-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(142 165 255 / 0.12), rgb(142 165 255 / 0.04));
+  opacity: 0;
+}
+
+.faq-row:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-row:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-row::before {
+    transition: opacity 180ms ease-out;
+  }
+
+  .story-progress-dot {
+    transition: opacity 180ms ease-out, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-page-title,
+  .partner-intro {
+    animation: heading-arrive 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .partner-cta > svg,
+  [data-hero-section] .subscriber-button > svg,
+  .site-footer-inner .site-nav-underline > svg {
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .partner-cta:is(:hover, :focus-visible) > svg {
+    transform: translateX(0.2rem);
+  }
+
+  [data-hero-section] .subscriber-button:is(:hover, :focus-visible) > svg {
+    transform: translate(0.12rem, -0.12rem);
+  }
+
+  .site-footer-inner .site-nav-underline:is(:hover, :focus-visible) > svg {
+    transform: translateY(-0.12rem);
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-story-section] .image-placeholder-frame img,
+    .partner-benefit-image img {
+      animation: photo-settle auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes heading-arrive {
+  from { opacity: 0.5; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes photo-settle {
+  from { scale: 1.06; }
+  to { scale: 1; }
 }
