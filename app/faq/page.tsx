@@ -71,7 +71,7 @@ export default function FaqPage() {
             <h2 className="site-eyebrow">{group.title}</h2>
             <dl className="border-t border-rule">
               {group.questions.map((item) => (
-                <div key={item.question} className="grid grid-cols-2 gap-8 border-b border-rule py-5 max-sm:grid-cols-1 max-sm:gap-2">
+                <div key={item.question} className="faq-row grid grid-cols-2 gap-8 border-b border-rule py-5 max-sm:grid-cols-1 max-sm:gap-2">
                   <dt className="text-lg font-semibold">{item.question}</dt>
                   <dd className="max-w-xl text-base leading-relaxed tracking-[-0.03em]">{item.answer}</dd>
                 </div>

@@ -8,24 +8,56 @@ import { connection } from "next/server";
 
 const ticketLabel = "Early bird tickets out";
 
+function ProgramChip({ label }: { label: string }) {
+  return (
+    <span className="site-eyebrow site-highlight inline-block whitespace-nowrap rounded-full border border-rule px-2.5 py-0.5">
+      {label}
+    </span>
+  );
+}
+
 const program = [
   {
     date: "2027-01-28",
     label: "Thursday, January 28",
     title: "Opening Night",
-    description: "An opening night to ignite the show with a fireside, panel, and light networking.",
+    theme: "Ignite",
+    sessions: [
+      { type: "Keynote", title: "Owning Your Future" },
+      { type: "Panel", title: "Moonshots and Inventing Tomorrow" },
+      "Light networking and refreshments",
+    ],
   },
   {
     date: "2027-01-29",
     label: "Friday, January 29",
     title: "Office Tours",
-    description: "Curate your own agenda to tour Vancouver’s top offices, culminating in an optional casual build night.",
+    theme: "Takeoff",
+    sessions: [
+      "Office tours (lineup to be released)",
+      "Evening builder meetup",
+    ],
   },
   {
     date: "2027-01-30",
     label: "Saturday, January 30",
     title: "Networking",
-    description: "Meet and connect with people from across the tech industry.",
+    theme: "Touchdown",
+    fullWidth: true,
+    sessions: [
+      { type: "Panel", title: "Tomorrow’s Biggest Bets" },
+      { type: "Masterclass", title: "Your Elevator Pitch" },
+      { type: "Masterclass", title: "Live Product Teardown" },
+      { type: "Fireside Chat", title: "Breaking into Tech without Tech" },
+      { type: "Fireside Chat", title: "Spilling the Tea" },
+      "Lunch (provided)",
+      "Company booths",
+      { type: "Panel", title: "Ask Me Away Rooms" },
+      { type: "Fireside Chat", title: "Failure Stories: Mistakes that Matter" },
+      { type: "Masterclass", title: "Resume Roast" },
+      { type: "Panel", title: "Industry Spotlight: FinTech" },
+      { type: "Keynote", title: "How to Win in AI?" },
+    ],
   },
 ];
 
@@ -74,30 +106,55 @@ export default async function Home() {
           <div className="relative z-10 flex max-w-5xl flex-col items-center gap-8 text-center [&>p]:[text-box:trim-both_cap_alphabetic] [&>h1]:[text-box:trim-both_cap_alphabetic]">
             <p className="site-eyebrow">UBC BIZTECH PRESENTS</p>
             <h1 className="site-display-title relative isolate text-balance"><AsteroidBelt />BluePrint <span className="hero-tech-week inline-block italic">Tech Week</span></h1>
-            <p className="site-hero-subtitle text-balance">
-              Dare to imagine.
-            </p>
-            <p className="event-date">January 28–30, 2027</p>
-            <a className="subscriber-button button-roll" href={BLUEPRINT_REGISTRATION_URL} aria-label={ticketLabel}>
-              <ButtonRollLabel label={ticketLabel} />
-              <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none">
-                <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            <p className="site-hero-subtitle">Dare to imagine.</p>
+            <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
+              <p className="event-date">January 28–30, 2027</p>
+              <a className="subscriber-button button-roll" href={BLUEPRINT_REGISTRATION_URL} aria-label={ticketLabel}>
+                <ButtonRollLabel label={ticketLabel} />
+                <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 18 18 6M8 6h10v10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="program" aria-labelledby="program-title" className="relative z-40 scroll-mt-28 border-t border-rule">
         <h2 id="program-title" className="sticky-section-label sticky-section-label-overlay site-eyebrow flex items-center">Event program</h2>
-        <ol className="grid border-y border-rule md:grid-cols-3">
-          {program.map(({ date, label, title, description }, index) => (
-            <li key={date} className="space-y-3 py-5 md:px-5 md:first:pl-0 [&+li]:border-t [&+li]:border-rule md:[&+li]:border-l md:[&+li]:border-t-0">
-              <time dateTime={date} className="site-eyebrow">{label}</time>
-              <h3 className="text-2xl font-semibold leading-tight">
-                {`Day ${index + 1} - ${title}`}
-              </h3>
-              <p className="max-w-sm leading-relaxed text-muted">{description}</p>
+        <ol className="grid border-t border-rule md:grid-cols-2">
+          {program.map(({ date, label, title, theme, sessions, fullWidth }, index) => (
+            <li
+              key={date}
+              className={fullWidth
+                ? "border-t border-rule py-7 md:col-span-2"
+                : "py-7 first:border-b first:border-rule md:first:border-b-0 md:first:pr-8 md:even:border-l md:even:border-rule md:even:pl-8"}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="site-eyebrow flex flex-wrap items-center gap-x-3 tracking-wide text-muted">
+                    <span>Day {index + 1}</span>
+                    <time dateTime={date} className="border-l border-rule pl-3">{label}</time>
+                  </div>
+                  <h3 className="mt-2 text-2xl font-semibold leading-tight md:text-3xl">{title}</h3>
+                </div>
+                <ProgramChip label={theme} />
+              </div>
+              <ol className={fullWidth
+                ? "mt-5 leading-snug md:grid md:grid-flow-col md:grid-cols-2 md:grid-rows-6 md:gap-x-16"
+                : "mt-5 leading-snug"}>
+                {sessions.map((session) => {
+                  const { type, title } = typeof session === "string"
+                    ? { type: null, title: session }
+                    : session;
+                  return (
+                    <li key={title} className="program-session">
+                      <span className="text-pretty">{title}</span>
+                      {type && <span className="program-format" data-format={type}>{type}</span>}
+                    </li>
+                  );
+                })}
+              </ol>
             </li>
           ))}
         </ol>

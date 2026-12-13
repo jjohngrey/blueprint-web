@@ -85,7 +85,12 @@ export function SiteHeader() {
         <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-3 py-4 max-sm:grid-cols-1 max-sm:gap-3">
           <div className="flex flex-wrap gap-4 max-sm:order-2 max-sm:justify-center">
             {navigation.map(([label, href]) => (
-              <Link key={href} href={href} className="site-nav-link site-nav-underline">
+              <Link
+                key={href}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+                className="site-nav-link site-nav-underline"
+              >
                 {label}
               </Link>
             ))}
